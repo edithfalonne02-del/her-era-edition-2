@@ -89,20 +89,17 @@ const SITE = {
 
   // Photos : remplace les fichiers dans le dossier « photos » en gardant les mêmes noms
   photos: {
-    accueil: "photos/accueil.jpg",
-    // Vidéo de l'édition 1 (laisse "" pour ne pas en mettre)
-    video: "photos/video-conversation.mp4",
-    videoPoster: "photos/poster-conversation.jpg",
-    // "haut" = vidéo en haut de l'accueil ; "cadre" = photo en haut + vidéo encadrée juste en dessous
-    videoPlacement: "haut",
+    accueil: "photos/e1-table-cocotier.jpg",
     galerie: [
-      "photos/galerie-1.jpg",
-      "photos/galerie-2.jpg",
-      "photos/galerie-3.jpg",
-      "photos/galerie-4.jpg",
-      "photos/galerie-5.jpg",
-      "photos/galerie-6.jpg"
-    ]
+      "photos/e1-groupe-roses.jpg",
+      "photos/e1-buffet.jpg",
+      "photos/e1-table-lili.jpg",
+      "photos/e1-portrait-rose.jpg",
+      "photos/e1-miroir.jpg",
+      "photos/e1-sac-lili.jpg",
+      "photos/e1-coin-photo.jpg",
+      "photos/e1-sourire.jpg"
+    ],
   }
 };
 /* ===================== FIN DES TEXTES À MODIFIER ===================== */
@@ -194,9 +191,10 @@ a{color:inherit}
 /* Vidéo encadrée */
 .vframe{background:#3E241B;text-align:center;padding:8px 24px 72px}
 .vframe .kicker{color:#EBD3C0}
-.vframe-box{margin:18px auto 0;max-width:360px;aspect-ratio:4/5;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.75);background:#2E1B14}
-.vframe-box video{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
-.hero-video{object-position:center 45%}
+.vframe-box{margin:18px auto 0;max-width:320px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.75);background:#2E1B14}
+.vframe-box video{width:100%;height:100%;object-fit:cover;display:block}
+.hero-video{object-position:center 28%}
+@media (min-aspect-ratio:3/4){.hero-video{object-fit:contain;background:#3E241B}}
 
 /* Sections */
 section.block{padding:96px 24px;max-width:680px;margin:0 auto}
@@ -567,7 +565,7 @@ footer .tag{color:var(--terra-l);font-family:var(--cap);letter-spacing:.2em;font
     if (placeTop) {
       hv.poster = SITE.photos.videoPoster;
       $('heroBg').style.backgroundImage = 'url("' + SITE.photos.videoPoster + '")';
-      $('heroBg').style.backgroundPosition = 'center 45%';
+      $('heroBg').style.backgroundPosition = 'center 28%';
       if (reduce || saveData) return;
       hv.src = SITE.photos.video;
       hv.addEventListener('playing', function(){ hv.classList.add('on'); }, { once: true });
