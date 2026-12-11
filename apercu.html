@@ -91,11 +91,11 @@ const SITE = {
   photos: {
     accueil: "photos/e1-table-cocotier.jpg",
     // Vidéo de l'édition 1 (laisse "" pour ne pas en mettre)
-    video: "photos/e1-banniere.mp4",
-    videoPoster: "photos/e1-banniere-poster.jpg",
+    video: "photos/e1-banniere2.mp4",
+    videoPoster: "photos/e1-banniere2-poster.jpg",
     // Version horizontale pour les ordinateurs
-    videoLarge: "photos/e1-banniere-large.mp4",
-    videoLargePoster: "photos/e1-banniere-large-poster.jpg",
+    videoLarge: "photos/e1-banniere2-large.mp4",
+    videoLargePoster: "photos/e1-banniere2-large-poster.jpg",
     photoAccent: "photos/e1-sac-lili.jpg",
     galerie: [
       "photos/e1-groupe-roses.jpg",
@@ -179,16 +179,23 @@ a{color:inherit}
 #site.show .hero-bg{transform:scale(1)}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:0;transition:opacity 1.4s var(--ease)}
 .hero-video.on{opacity:1}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,27,20,.30) 0%,rgba(46,27,20,.18) 35%,rgba(46,27,20,.86) 100%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,27,20,.18) 0%,rgba(46,27,20,0) 30%,rgba(46,27,20,0) 55%,rgba(46,27,20,.78) 100%);pointer-events:none}
 .hero-accent{display:none}
-.hero-in{position:relative;z-index:2;padding:0 24px calc(44px + env(safe-area-inset-bottom));max-width:620px}
+.hero-in{position:relative;z-index:2;padding:0 24px calc(40px + env(safe-area-inset-bottom));max-width:620px}
 .hero .kicker{color:#EBD3C0}
-.hero h1{font-family:var(--script);font-weight:400;font-size:clamp(78px,24vw,140px);line-height:1;margin:8px 0 2px;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.hero h1{font-family:var(--script);font-weight:400;font-size:clamp(84px,26vw,150px);line-height:1;margin:8px 0 2px;text-shadow:0 4px 30px rgba(0,0,0,.25)}
 .hero .ed{font-family:var(--titre);font-style:italic;font-size:22px;letter-spacing:.02em}
 .hero .date{font-family:var(--cap);font-size:13px;letter-spacing:.22em;margin-top:14px;text-transform:uppercase}
 .hero .orn{color:#EBD3C0;margin-top:12px}
 .hero p.welcome{margin:16px auto 26px;max-width:440px;font-size:16px;color:#F1E4D6}
 .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:400px;margin:0 auto}
+.intro{background:var(--creme);text-align:center;padding:56px 24px 24px;color:var(--brun)}
+.intro .date{font-family:var(--cap);font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+.intro .welcome{margin:18px auto 30px;max-width:440px;font-family:var(--titre);font-style:italic;font-size:20px;line-height:1.5}
+.intro .cd{border:1px solid rgba(184,87,58,.35);background:#FBF6EE;backdrop-filter:none;-webkit-backdrop-filter:none}
+.intro .cd b{color:var(--brun)}
+.intro .cd small{color:var(--terra-d)}
+.intro .cd-done{color:var(--terra-d)}
 .hero .cd{text-align:center}
 .hero-btn{margin-top:26px;background:var(--creme);color:var(--brun);border-color:var(--creme)}
 .hero-btn:hover{background:transparent;color:var(--creme)}
@@ -374,19 +381,22 @@ footer .tag{color:var(--terra-l);font-family:var(--cap);letter-spacing:.2em;font
       <span class="kicker" id="heroCity"></span>
       <h1 id="heroName"></h1>
       <div class="ed" id="heroEd"></div>
-      <div class="date" id="heroDate"></div>
-      <div class="orn"><i></i></div>
-      <p class="welcome" id="heroWelcome"></p>
-      <div class="countdown" id="countdown" aria-live="polite">
-        <div class="cd"><b id="cdD">00</b><small>Jours</small></div>
-        <div class="cd"><b id="cdH">00</b><small>Heures</small></div>
-        <div class="cd"><b id="cdM">00</b><small>Minutes</small></div>
-        <div class="cd"><b id="cdS">00</b><small>Secondes</small></div>
-      </div>
       <a class="btn hero-btn" href="#inscription">Je réserve ma place</a>
       <span class="scroll-hint" aria-hidden="true"></span>
     </div>
   </header>
+
+  <section class="intro" id="intro-event">
+    <div class="date reveal" id="heroDate"></div>
+    <div class="orn reveal"><i></i></div>
+    <p class="welcome reveal" id="heroWelcome"></p>
+    <div class="countdown reveal" id="countdown" aria-live="polite">
+      <div class="cd"><b id="cdD">00</b><small>Jours</small></div>
+      <div class="cd"><b id="cdH">00</b><small>Heures</small></div>
+      <div class="cd"><b id="cdM">00</b><small>Minutes</small></div>
+      <div class="cd"><b id="cdS">00</b><small>Secondes</small></div>
+    </div>
+  </section>
 
 
   <main>
