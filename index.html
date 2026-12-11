@@ -90,6 +90,8 @@ const SITE = {
   // Photos : remplace les fichiers dans le dossier « photos » en gardant les mêmes noms
   photos: {
     accueil: "photos/accueil.jpg",
+    // Vidéo de fond de l'accueil (laisse "" pour n'afficher que la photo)
+    videoAccueil: "photos/accueil-video.mp4",
     galerie: [
       "photos/galerie-1.jpg",
       "photos/galerie-2.jpg",
@@ -167,6 +169,8 @@ a{color:inherit}
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;color:var(--creme);text-align:center;overflow:hidden}
 .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.08);transition:transform 6s var(--ease)}
 #site.show .hero-bg{transform:scale(1)}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 50%;opacity:0;transition:opacity 1.6s var(--ease)}
+.hero-video.on{opacity:1}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,27,20,.25) 0%,rgba(46,27,20,.15) 35%,rgba(46,27,20,.82) 100%)}
 .hero-in{position:relative;z-index:2;padding:0 24px calc(48px + env(safe-area-inset-bottom));max-width:620px}
 .hero .kicker{color:#EBD3C0}
@@ -352,6 +356,7 @@ footer .tag{color:var(--terra-l);font-family:var(--cap);letter-spacing:.2em;font
   <!-- 1. ACCUEIL -->
   <header class="hero">
     <div class="hero-bg" id="heroBg"></div>
+    <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" aria-hidden="true"></video>
     <div class="hero-in">
       <span class="kicker" id="heroCity"></span>
       <h1 id="heroName"></h1>
@@ -535,6 +540,15 @@ footer .tag{color:var(--terra-l);font-family:var(--cap);letter-spacing:.2em;font
   $('sealTxt').textContent = SITE.initiales;
 
   $('heroBg').style.backgroundImage = 'url("' + SITE.photos.accueil + '")';
+  var hv = $('heroVideo');
+  var saveData = navigator.connection && navigator.connection.saveData;
+  function startHeroVideo(){
+    if (!SITE.photos.videoAccueil || reduce || saveData) return;
+    hv.poster = SITE.photos.accueil;
+    hv.src = SITE.photos.videoAccueil;
+    hv.addEventListener('playing', function(){ hv.classList.add('on'); }, { once: true });
+    var pr = hv.play(); if (pr && pr.catch) pr.catch(function(){});
+  }
   $('heroCity').textContent = SITE.ville;
   $('heroName').textContent = SITE.nom;
   $('heroEd').textContent = SITE.edition;
@@ -866,6 +880,7 @@ footer .tag{color:var(--terra-l);font-family:var(--cap);letter-spacing:.2em;font
     intro.classList.add('hide');
     document.body.classList.remove('locked');
     site.classList.add('show');
+    startHeroVideo();
     window.scrollTo(0,0);
     startReveals();
     if(!reduce) onScroll();
