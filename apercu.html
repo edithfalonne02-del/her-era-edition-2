@@ -93,6 +93,9 @@ const SITE = {
     // Vidéo de l'édition 1 (laisse "" pour ne pas en mettre)
     video: "photos/e1-reel.mp4",
     videoPoster: "photos/e1-reel-poster.jpg",
+    // Version horizontale pour les ordinateurs
+    videoLarge: "photos/e1-reel-large.mp4",
+    videoLargePoster: "photos/e1-reel-large-poster.jpg",
     photoAccent: "photos/e1-sac-lili.jpg",
     galerie: [
       "photos/e1-groupe-roses.jpg",
@@ -174,9 +177,8 @@ a{color:inherit}
 .hero-media{position:absolute;inset:0;overflow:hidden}
 .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 40%;transform:scale(1.06);transition:transform 6s var(--ease)}
 #site.show .hero-bg{transform:scale(1)}
-.hero-video,.hero-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:0;transition:opacity 1.4s var(--ease)}
-.hero-video.on,.hero-blur.on{opacity:1}
-.hero-blur{display:none}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:0;transition:opacity 1.4s var(--ease)}
+.hero-video.on{opacity:1}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,27,20,.30) 0%,rgba(46,27,20,.18) 35%,rgba(46,27,20,.86) 100%);pointer-events:none}
 .hero-accent{display:none}
 .hero-in{position:relative;z-index:2;padding:0 24px calc(44px + env(safe-area-inset-bottom));max-width:620px}
@@ -190,12 +192,6 @@ a{color:inherit}
 .hero .cd{text-align:center}
 .hero-btn{margin-top:26px;background:var(--creme);color:var(--brun);border-color:var(--creme)}
 .hero-btn:hover{background:transparent;color:var(--creme)}
-/* Grand écran : la vidéo verticale entière au centre, le fond rempli par la même vidéo floutée */
-@media (min-aspect-ratio:1/1){
-  .hero-blur{display:block;filter:blur(28px) brightness(.75);transform:scale(1.15)}
-  .hero-video{object-fit:contain}
-  .hero-bg{background-size:contain;background-repeat:no-repeat}
-}
 .cd{border:1px solid rgba(246,238,227,.35);border-radius:10px;padding:12px 4px 10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(246,238,227,.06)}
 .cd b{display:block;font-family:var(--titre);font-weight:400;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
 .cd small{font-family:var(--cap);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#EBD3C0}
@@ -372,7 +368,6 @@ footer .tag{color:var(--terra-l);font-family:var(--cap);letter-spacing:.2em;font
   <!-- 1. ACCUEIL -->
   <header class="hero">
     <div class="hero-media"><div class="hero-bg" id="heroBg"></div>
-    <video class="hero-blur" id="heroBlur" muted loop playsinline preload="none" aria-hidden="true"></video>
     <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" aria-hidden="true"></video></div>
     <div class="hero-accent" id="heroAccent" aria-hidden="true"></div>
     <div class="hero-in">
@@ -562,20 +557,16 @@ footer .tag{color:var(--terra-l);font-family:var(--cap);letter-spacing:.2em;font
   $('heroBg').style.backgroundImage = 'url("' + SITE.photos.accueil + '")';
   var hv = $('heroVideo');
   var saveData = navigator.connection && navigator.connection.saveData;
-  $('heroBg').style.backgroundImage = 'url("' + (SITE.photos.videoPoster || SITE.photos.accueil) + '")';
-  if (SITE.photos.photoAccent) $('heroAccent').style.backgroundImage = 'url("' + SITE.photos.photoAccent + '")';
+  var wide = window.matchMedia('(min-aspect-ratio: 1/1)').matches && SITE.photos.videoLarge;
+  var vSrc = wide ? SITE.photos.videoLarge : SITE.photos.video;
+  var vPoster = wide ? SITE.photos.videoLargePoster : SITE.photos.videoPoster;
+  $('heroBg').style.backgroundImage = 'url("' + (vPoster || SITE.photos.accueil) + '")';
   function startHeroVideo(){
-    if (!SITE.photos.video || reduce || saveData) return;
-    hv.poster = SITE.photos.videoPoster || '';
-    hv.src = SITE.photos.video;
+    if (!vSrc || reduce || saveData) return;
+    hv.poster = vPoster || '';
+    hv.src = vSrc;
     hv.addEventListener('playing', function(){ hv.classList.add('on'); }, { once: true });
     var pr = hv.play(); if (pr && pr.catch) pr.catch(function(){});
-    if (window.matchMedia('(min-aspect-ratio: 1/1)').matches) {
-      var hb = $('heroBlur'); hb.src = SITE.photos.video;
-      hb.addEventListener('playing', function(){ hb.classList.add('on'); }, { once: true });
-      var pb = hb.play(); if (pb && pb.catch) pb.catch(function(){});
-      hv.addEventListener('timeupdate', function(){ if (Math.abs(hb.currentTime - hv.currentTime) > .3) hb.currentTime = hv.currentTime; });
-    }
   }
   $('heroCity').textContent = SITE.ville;
   $('heroName').textContent = SITE.nom;
